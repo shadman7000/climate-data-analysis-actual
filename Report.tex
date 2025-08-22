@@ -1,0 +1,1090 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{setspace}
+\usepackage{fourier}
+\usepackage[protrusion=true, expansion=true]{microtype}
+\usepackage{xcolor}
+\definecolor{mycolor}{rgb}{1,0,0}  % red
+\usepackage{fontspec}  % For better Unicode support
+\setmainfont{Times New Roman} % Or any system font you like
+
+\usepackage{tocloft}
+
+\setlength{\cftbeforesecskip}{2pt}   
+\setlength{\cftbeforesubsecskip}{1pt} 
+
+\setlength{\cftaftertoctitleskip}{10pt} 
+
+\usepackage[a4paper,top=2cm,bottom=1.5cm,left=2cm,right=2cm,marginparwidth=1.5cm]{geometry}
+\usepackage[myheadings]{fullpage}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{listings}
+\lstset{
+    inputencoding=utf8,
+    extendedchars=true
+}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\setlength\headheight{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textit{Climate Analysis}}
+\fancyfoot[R]{\thepage}
+
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{customcolor}{rgb}{0.91, 0.91, 0.87}
+\definecolor{lightergray}{rgb}{0.97,0.97,0.97}
+
+\usepackage{listings}
+\lstdefinelanguage{bash}{
+  morekeywords={case,do,done,elif,else,esac,fi,for,function,if,in,select,then,until,while},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]'
+}
+\lstset{
+  basicstyle={\small\ttfamily},
+  belowskip=3mm,
+  breakatwhitespace=true,
+  breaklines=true,
+  columns=flexible,
+  commentstyle=\color{dkgreen},
+  keywordstyle=\color{blue},
+  stringstyle=\color{mauve},
+  numbers=left,
+  numberstyle=\tiny\color{gray}\ttfamily\bfseries,
+  framexleftmargin=0.25em,
+  frameshape={},
+  tabsize=3,
+  showstringspaces=false,
+  xleftmargin=2em,
+  backgroundcolor=\color{customcolor},
+  rulecolor=\color{gray}
+}
+
+\usepackage{graphicx, wrapfig, subcaption, booktabs, longtable}
+\usepackage[font=small, labelfont=bf]{caption}
+\captionsetup[table]{skip=12pt}
+
+\usepackage{amsmath, amssymb}
+\usepackage{float}
+
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{comment}
+\usepackage{csquotes}
+
+\usepackage{biblatex}
+\addbibresource{references.bib}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    
+    \includegraphics[width=45mm]{img/Logo-NSU.png} \\[0.5cm]
+    
+    \textbf{\LARGE Climate Analysis} \\[0.3cm]
+    \normalsize Report on Climate Data Analysis \\[0.3cm]
+    
+    \HRule{2pt} \\[0.3cm]
+    
+    Prepared by: \\[0.3cm]
+    2212243642, Adib Gafur\\
+    2212665642, Muhammad Ruhul Amin\\
+    2212484042, Raidah Binte Raihan\\
+    2311334643, M.M. Shadman Arefin\\[0.3cm]
+    
+    Course Instructor: \\[0.3cm]
+    Prof. Dr. Kamruddin Nur \\[0.3cm]
+    
+    \HRule{2pt} \\[0.5cm]
+    
+    \normalsize August 21, 2025
+    
+    \vfill
+\end{titlepage}
+
+\newpage
+
+{\Large  % can use \large, \Large, \LARGE, \huge
+\tableofcontents
+}
+
+\clearpage
+
+\section{List of Tables}
+\subsection{1. Table on time and speed complexities}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{table.jpg}
+    \caption{Table of the time and space complexities}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\subsection{2. Table on performance speed}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{img/table 2.png}
+    \caption{Table of speed of each language for each function}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\subsection{3. Table on worst-case time}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{img/table 3.png}
+    \caption{Table of the worst-case time and space complexities}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\newpage
+
+\clearpage
+\section*{Project Overview}
+The climate data analysis project aims to provide a comprehensive examination of global environmental trends through a multi-lingual computational approach. Using data sets that contain information on CO$_2$ emissions, temperature anomalies, GDP, and extreme weather events in different countries and years, the project allows a detailed analysis of climate patterns, economic correlations, and environmental impact. The implementation spans C/C++, Python, and Shell scripting, allowing comparisons of performance, execution efficiency, and algorithmic complexity. Core functionalities include searching by country and year range, identifying extreme weather events, ranking top CO$_2$ emitters, sorting by temperature anomalies and GDP, and calculating average metrics per country. This project not only demonstrates practical data handling and analysis techniques but also highlights the relative strengths and limitations of different programming paradigms in processing large-scale datasets.
+
+\vspace{5\baselineskip}
+
+\section*{Contributions}
+\begin{center}
+\captionof{table}{Team Contributions} 
+\vspace{10pt}
+\begin{tabular}{c c c c}
+  \hline
+  ID & Name & Tasks & Percentage \\ \hline
+  2212243642 & Adib Gafur & 
+  \begin{minipage}[t]{0.35\textwidth}
+        Developed Shell script for analysis, searching, sorting, and data processing.
+  \end{minipage} & 25\% \\ [0.8cm] \hline
+  2212665642 & Muhammad Ruhul Amin & 
+  \begin{minipage}[t]{0.35\textwidth}
+        Implemented Python version including CLI, functions, and performance optimizations.
+  \end{minipage} & 25\% \\ [0.8cm] \hline
+  2212484042 & Raidah Binte Raihan & 
+  \begin{minipage}[t]{0.35\textwidth}
+        Built C++ code with fast data handling and benchmarking routines.
+  \end{minipage} & 25\% \\ [0.8cm] \hline
+  2311334643 & M.M. Shadman Arefin & 
+  \begin{minipage}[t]{0.35\textwidth}
+        Compiled, formatted, and documented report including tables and performance analysis.
+  \end{minipage} & 25\% \\ [0.8cm] \hline
+\end{tabular}
+\end{center}
+
+
+
+\clearpage
+
+%\section{Introduction}
+%\subsection{Project Title: Dhaka Bus Route Database}
+% ---------------- Project Description ----------------
+\section{Project Description / Scope}
+{\LARGE
+This project involves developing and demonstrating programming skills for processing large-scale numeric datasets, specifically a climate change dataset covering over 0.1 million records from 195 countries between 1900 and 2023. Students implement functionalities for data loading, filtering, searching, sorting, and aggregation using C/C++, Java, Python, and Shell Script, comparing approaches in terms of ease of coding, efficiency, performance, and Big O complexity. All outputs are terminal-based without external visualization libraries, with a focus on algorithmic implementation and performance analysis.
+}
+\clearpage
+
+
+
+% ---------------- Key Objectives ----------------
+\section{Project's Key Objectives}
+{\LARGE
+\begin{enumerate}
+    \item \textbf{Data Loading \& Parsing:} 
+    Read the dataset from a CSV file and store data in appropriate structures (e.g., structs/classes in C/C++, lists/dictionaries in Python).
+
+    \item \textbf{Data Filtering \& Searching:} 
+    Search by country, year range, find extreme events, and identify high CO$_2$ emitters.
+
+    \item \textbf{Sorting \& Aggregation:} 
+    Sort by temperature anomaly and GDP, compute average metrics for a country over all years.
+
+    \item \textbf{Implementation Across Languages:} 
+    Implement the functionalities in C/C++, Java, Python, and Shell Script, using appropriate data structures and algorithms.
+
+    \item \textbf{Performance Analysis:} 
+    Compare ease of implementation, Big O complexity, and runtime efficiency across different programming languages.
+
+    \item \textbf{Deliverables:} 
+    Provide source code files for each language and a project report documenting code, outputs, and performance comparisons.
+\end{enumerate}
+}
+\clearpage  % ensures the next section/subsection starts on a new page
+
+\section{Deliverables}
+
+This project produces several important deliverables that together demonstrate the application 
+of different programming languages for data analysis and comparison. The key deliverables are:
+
+\begin{itemize}
+    \item \textbf{Working Programs:} Three complete implementations of a climate data analysis system, developed separately in Shell Script, Python, and C++. Each program is menu-driven, interactive, and capable of performing a variety of analytical tasks on the dataset, such as searching, sorting, filtering, and generating statistical summaries.
+
+    \item \textbf{Comparative Study:} A detailed comparison of the three implementations, highlighting their similarities and differences in terms of programming paradigms, ease of use, performance, readability, writability, and robustness. This helps understand the strengths and weaknesses of each language in handling the same problem.
+
+    \item \textbf{Comprehensive Documentation:} Explanatory material that clearly describes how each program works, the overall design and flow of logic, and how user interaction is managed. The documentation also provides a narrative of the project, making it accessible to both technical and non-technical readers.
+
+    \item \textbf{Analytical Insights:} The outputs generated by the programs provide insights into climate-related data, such as identifying trends, patterns, and key metrics. These deliverables demonstrate how programming tools can be applied to extract meaningful information from raw data.
+
+    \item \textbf{Learning Potential:} Beyond functional software, the project serves as a learning resource by showing how the same problem can be solved in three different programming languages. It illustrates both technical differences and conceptual contrasts in programming styles and design philosophies.
+
+    \item \textbf{User-Oriented Interface:} Each program provides a structured, menu-driven interface that allows users to interact with the dataset in an intuitive manner. By selecting from predefined options, users can access relevant information without needing prior programming knowledge, making the tools accessible and easy to use.
+    
+\end{itemize}
+
+
+\clearpage
+
+\section{Project organization}
+\subsection{Implementation in C++}
+
+\begin{lstlisting}[language=C++]
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <string>
+#include <unordered_map>
+#include <algorithm>
+#include <chrono>
+#include <cctype>
+#include <iomanip>
+
+using namespace std;
+
+struct ClimateData {
+   string country;
+   int    year = 0;
+   double CO$_2$ = 0.0;
+   double tempAnomaly = 0.0;
+   double gdp = 0.0;
+   int    extremeEvents = 0;
+};
+
+static vector<ClimateData> DATA;
+
+static inline string trim(string s) {
+   auto notspace = [](int ch){ return !std::isspace(ch); };
+   s.erase(s.begin(), std::find_if(s.begin(), s.end(), notspace));
+   s.erase(std::find_if(s.rbegin(), s.rend(), notspace).base(), s.end());
+   return s;
+}
+
+static inline string tolower_copy(string s) {
+   for (char &c : s) c = (char)std::tolower((unsigned char)c);
+   return s;
+}
+
+static vector<string> split_csv_simple(const string& line) {
+   vector<string> out;
+   string cur;
+   for (char ch : line) {
+       if (ch == ',') {
+           out.push_back(cur);
+           cur.clear();
+       } else {
+           cur.push_back(ch);
+       }
+   }
+   out.push_back(cur);
+   return out;
+}
+
+static double to_double_safe(const string& s) {
+   try { return s.empty() ? 0.0 : stod(s); }
+   catch (...) { return 0.0; }
+}
+
+static int to_int_safe(const string& s) {
+   try { return s.empty() ? 0 : stoi(s); }
+   catch (...) { return 0; }
+}
+
+void load_dataset(const string& filename) {
+   auto t0 = chrono::high_resolution_clock::now();
+   ifstream fin(filename);
+   if (!fin.is_open()) { cerr << "Error: cannot open " << filename << "\n"; exit(1); }
+   string header;
+   if (!getline(fin, header)) { cerr << "Error: empty file\n"; exit(1); }
+
+   vector<string> cols = split_csv_simple(header);
+   unordered_map<string,int> idx;
+   for (int i = 0; i < (int)cols.size(); ++i) {
+       string key = trim(cols[i]);
+       for (char &c : key) if (c==' ') c='_';
+       idx[tolower_copy(key)] = i;
+   }
+
+   const string H_COUNTRY = "country";
+   const string H_YEAR    = "year";
+   const string H_CO$_2$     = "CO$_2$_emissions";
+   const string H_TEMP    = "temperature_anomaly";
+   const string H_GDP     = "gdp";
+   const string H_EVENTS  = "extreme_weather_events";
+
+   vector<string> required = {H_COUNTRY, H_YEAR, H_CO$_2$, H_TEMP, H_GDP, H_EVENTS};
+   for (auto &k : required) {
+       if (!idx.count(k)) {
+           cerr << "Error: required column '" << k << "' not found in CSV header.\n";
+           exit(1);
+       }
+   }
+
+   string line;
+   DATA.clear();
+   DATA.reserve(100000);
+   while (getline(fin, line)) {
+       if (line.empty()) continue;
+       auto fields = split_csv_simple(line);
+       if ((int)fields.size() < (int)cols.size()) fields.resize(cols.size());
+
+       ClimateData d;
+       d.country        = trim(fields[idx[H_COUNTRY]]);
+       d.year           = to_int_safe(trim(fields[idx[H_YEAR]]));
+       d.CO$_2$            = to_double_safe(trim(fields[idx[H_CO$_2$]]));
+       d.tempAnomaly    = to_double_safe(trim(fields[idx[H_TEMP]]));
+       d.gdp            = to_double_safe(trim(fields[idx[H_GDP]]));
+       d.extremeEvents  = to_int_safe(trim(fields[idx[H_EVENTS]]));
+
+       if (!d.country.empty() && d.year != 0) DATA.push_back(std::move(d));
+   }
+
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Fetch Time (load dataset): "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms\n";
+   cout << "Dataset size: " << DATA.size() << " rows\n";
+}
+
+void search_by_country(const string& country) {
+   auto t0 = chrono::high_resolution_clock::now();
+   string key = tolower_copy(trim(country));
+   size_t count = 0;
+   for (const auto& d : DATA) {
+       if (tolower_copy(d.country) == key) {
+           cout << d.country << " " << d.year
+                << " | CO$_2$:" << d.CO$_2$
+                << " | TempAnom:" << d.tempAnomaly
+                << " | GDP:" << d.gdp
+                << " | Events:" << d.extremeEvents << "\n";
+           ++count;
+       }
+   }
+   if (count == 0) cout << "No records for country: " << country << "\n";
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(n), Space: O(1)\n";
+}
+
+void search_by_year_range(int y1, int y2) {
+   if (y2 < y1) std::swap(y1, y2);
+   auto t0 = chrono::high_resolution_clock::now();
+   size_t count = 0;
+   for (const auto& d : DATA) {
+       if (d.year >= y1 && d.year <= y2) {
+           cout << d.country << " " << d.year
+                << " | CO$_2$:" << d.CO$_2$
+                << " | TempAnom:" << d.tempAnomaly
+                << " | GDP:" << d.gdp
+                << " | Events:" << d.extremeEvents << "\n";
+           ++count;
+       }
+   }
+   if (count == 0) cout << "No records between years " << y1 << "-" << y2 << "\n";
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(n), Space: O(1)\n";
+}
+
+void find_extreme_events() {
+   auto t0 = chrono::high_resolution_clock::now();
+   unordered_map<string, long long> agg;
+   agg.reserve(2048);
+   for (const auto& d : DATA) agg[d.country] += d.extremeEvents;
+   if (agg.empty()) cout << "No data.\n";
+   else {
+       auto max_it = max_element(agg.begin(), agg.end(),
+                                 [](const auto& a, const auto& b){ return a.second < b.second; });
+       auto min_it = min_element(agg.begin(), agg.end(),
+                                 [](const auto& a, const auto& b){ return a.second < b.second; });
+       cout << "Most Events: " << max_it->first << " (" << max_it->second << ")\n";
+       cout << "Least Events: " << min_it->first << " (" << min_it->second << ")\n";
+   }
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(n), Space: O(u)\n";
+}
+
+void top_CO$_2$_emitters(int year, int N) {
+   auto t0 = chrono::high_resolution_clock::now();
+   vector<const ClimateData*> row;
+   row.reserve(256);
+   for (const auto& d : DATA) if (d.year == year) row.push_back(&d);
+   sort(row.begin(), row.end(),
+        [](const ClimateData* a, const ClimateData* b){ return a->CO$_2$ > b->CO$_2$; });
+   if (row.empty()) cout << "No rows for year " << year << "\n";
+   int limit = min(N, (int)row.size());
+   for (int i = 0; i < limit; ++i) {
+       cout << setw(2) << (i+1) << ". "
+            << row[i]->country << " | CO$_2$:" << row[i]->CO$_2$ << "\n";
+   }
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(m log m), Space: O(m)\n";
+}
+
+void sort_by_temperature_anomaly(bool ascending) {
+   auto t0 = chrono::high_resolution_clock::now();
+   vector<const ClimateData*> v;
+   v.reserve(DATA.size());
+   for (const auto& d : DATA) v.push_back(&d);
+   if (ascending) {
+       sort(v.begin(), v.end(),
+           [](const ClimateData* a, const ClimateData* b){ return a->tempAnomaly < b->tempAnomaly; });
+   } else {
+       sort(v.begin(), v.end(),
+           [](const ClimateData* a, const ClimateData* b){ return a->tempAnomaly > b->tempAnomaly; });
+   }
+   int show = min(10, (int)v.size());
+   for (int i = 0; i < show; ++i) {
+       cout << v[i]->country << " " << v[i]->year
+            << " | TempAnom:" << v[i]->tempAnomaly
+            << " | CO$_2$:" << v[i]->CO$_2$ << " | GDP:" << v[i]->gdp << "\n";
+   }
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(n log n), Space: O(n)\n";
+}
+
+void sort_by_gdp_for_year(int year, bool descending) {
+   auto t0 = chrono::high_resolution_clock::now();
+   vector<const ClimateData*> v;
+   for (const auto& d : DATA) if (d.year == year) v.push_back(&d);
+   if (!v.empty()) {
+       if (descending) {
+           sort(v.begin(), v.end(),
+               [](const ClimateData* a, const ClimateData* b){ return a->gdp > b->gdp; });
+       } else {
+           sort(v.begin(), v.end(),
+               [](const ClimateData* a, const ClimateData* b){ return a->gdp < b->gdp; });
+       }
+       int show = min(10, (int)v.size());
+       for (int i = 0; i < show; ++i) {
+           cout << v[i]->country << " | Year:" << v[i]->year << " | GDP:" << v[i]->gdp << "\n";
+       }
+   } else cout << "No rows for year " << year << "\n";
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(m log m), Space: O(m)\n";
+}
+
+void average_metrics_for_country(const string& country) {
+   auto t0 = chrono::high_resolution_clock::now();
+   string key = tolower_copy(trim(country));
+   double sumCO$_2$=0.0, sumTemp=0.0, sumGDP=0.0;
+   long long cnt=0;
+   for (const auto& d : DATA) {
+       if (tolower_copy(d.country) == key) {
+           sumCO$_2$ += d.CO$_2$;
+           sumTemp += d.tempAnomaly;
+           sumGDP += d.gdp;
+           ++cnt;
+       }
+   }
+   if (cnt == 0) cout << "No records for country: " << country << "\n";
+   else {
+       cout << fixed << setprecision(4);
+       cout << "Averages for " << country << " over " << cnt << " rows:\n"
+            << "  CO$_2$: " << (sumCO$_2$ / cnt) << "\n"
+            << "  TempAnomaly: " << (sumTemp / cnt) << "\n"
+            << "  GDP: " << (sumGDP / cnt) << "\n";
+   }
+   auto t1 = chrono::high_resolution_clock::now();
+   cout << " Operation time: "
+        << chrono::duration_cast<chrono::milliseconds>(t1 - t0).count()
+        << " ms | Time: O(n), Space: O(1)\n";
+}
+
+int main() {
+   ios::sync_with_stdio(false);
+   cin.tie(nullptr);
+   const string filename = "climate.csv";
+   load_dataset(filename);
+   while (true) {
+       cout << "\n=== Climate Data Analysis (C++) ===\n"
+            << "1) Search by Country\n"
+            << "2) Search by Year Range\n"
+            << "3) Find Extreme Events (max/min by country)\n"
+            << "4) Top N CO$_2$ Emitters for a Year\n"
+            << "5) Sort by Temperature Anomaly (asc/desc)\n"
+            << "6) Sort by GDP for a Year (asc/desc)\n"
+            << "7) Average Metrics for a Country\n"
+            << "0) Exit\n"
+            << "Choice: ";
+       int choice;
+       if (!(cin >> choice)) break;
+       if (choice == 0) break;
+       if (choice == 1) { cout << "Country: "; string c; cin >> ws; getline(cin, c); search_by_country(c); }
+       else if (choice == 2) { int y1, y2; cout << "Start year: "; cin >> y1; cout << "End year: "; cin >> y2; search_by_year_range(y1, y2); }
+       else if (choice == 3) find_extreme_events();
+       else if (choice == 4) { int y,n; cout << "Year: "; cin >> y; cout << "Top N: "; cin >> n; top_CO$_2$_emitters(y,n); }
+       else if (choice == 5) { char dir; cout << "Ascending (a) or Descending (d)? "; cin >> dir; sort_by_temperature_anomaly(dir != 'd' && dir != 'D'); }
+       else if (choice == 6) { int y; char dir; cout << "Year: "; cin >> y; cout << "Ascending (a) or Descending (d)? "; cin >> dir; sort_by_gdp_for_year(y, !(dir=='a'||dir=='A')); }
+       else if (choice == 7) { cout << "Country: "; string c; cin >> ws; getline(cin,c); average_metrics_for_country(c); }
+       else cout << "Invalid choice.\n";
+   }
+   return 0;
+}
+\end{lstlisting}
+
+\clearpage
+
+\newpage
+
+\subsection{Implementation in Python}
+
+\begin{lstlisting}[language=Python]
+import csv
+import time
+
+dataset = []
+
+def load_dataset(filename):
+   start = time.time()
+   try:
+       with open(filename, 'r', encoding='utf-8') as f:
+           reader = csv.DictReader(f)
+           for row in reader:
+               try:
+                   dataset.append({
+                       'Country': row['Country'],
+                       'Year': int(row['Year']),
+                       'CO$_2$': float(row['CO$_2$_Emissions']),
+                       'TempAnomaly': float(row['Temperature_Anomaly']),
+                       'GDP': float(row['GDP']),
+                       'ExtremeEvents': int(row['Extreme_Weather_Events'])
+                   })
+               except:
+                   continue
+       end = time.time()
+       print(f" Fetch Time (load dataset): {round((end-start)*1000,2)} ms")
+       print(f"Dataset size: {len(dataset)} rows\n")
+   except FileNotFoundError:
+       print(f"Error: File {filename} not found!")
+       exit(1)
+
+def search_by_country(country):
+   start = time.time()
+   result = [d for d in dataset if d['Country'].lower() == country.lower()]
+   for r in result:
+       print(r)
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n) | Space Complexity: O(n)")
+
+def search_by_year_range(start_year, end_year):
+   start = time.time()
+   result = [d for d in dataset if start_year <= d['Year'] <= end_year]
+   for r in result:
+       print(r)
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n) | Space Complexity: O(n)")
+
+def find_extreme_events():
+   start = time.time()
+   from collections import defaultdict
+   events = defaultdict(int)
+   for d in dataset:
+       events[d['Country']] += d['ExtremeEvents']
+   max_country = max(events, key=events.get)
+   min_country = min(events, key=events.get)
+   print(f"Most Events: {max_country} ({events[max_country]})")
+   print(f"Least Events: {min_country} ({events[min_country]})")
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n) | Space Complexity: O(n)")
+
+def top_CO$_2$_emitters(year, N):
+   start = time.time()
+   filtered = [d for d in dataset if d['Year'] == year]
+   topN = sorted(filtered, key=lambda x: x['CO$_2$'], reverse=True)[:N]
+   for i, d in enumerate(topN, 1):
+       print(f"{i}. {d['Country']} CO$_2$:{d['CO$_2$']}")
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n log n) | Space Complexity: O(n)")
+
+def sort_by_temp():
+   start = time.time()
+   sorted_list = sorted(dataset, key=lambda x: x['TempAnomaly'])
+   for r in sorted_list[:10]:
+       print(r)
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n log n) | Space Complexity: O(n)")
+
+def sort_by_gdp(year):
+   start = time.time()
+   filtered = [d for d in dataset if d['Year'] == year]
+   sorted_list = sorted(filtered, key=lambda x: x['GDP'], reverse=True)
+   for r in sorted_list[:10]:
+       print(r)
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n log n) | Space Complexity: O(n)")
+
+def average_metrics(country):
+   start = time.time()
+   filtered = [d for d in dataset if d['Country'].lower() == country.lower()]
+   if filtered:
+       avg_CO$_2$ = sum(d['CO$_2$'] for d in filtered)/len(filtered)
+       avg_temp = sum(d['TempAnomaly'] for d in filtered)/len(filtered)
+       avg_gdp = sum(d['GDP'] for d in filtered)/len(filtered)
+       print(f"Average Metrics for {country}: CO$_2$={avg_CO$_2$}, TempAnomaly={avg_temp}, GDP={avg_gdp}")
+   else:
+       print("No data found.")
+   end = time.time()
+   print(f" Operation time: {round((end-start)*1000,2)} ms")
+   print(" Time Complexity: O(n) | Space Complexity: O(n)")
+
+def main():
+   filename = 'climate.csv'
+   load_dataset(filename)
+
+   while True:
+       print("\n===== Climate Data Analysis (Python) =====")
+       print("1. Search by Country")
+       print("2. Search by Year Range")
+       print("3. Find Extreme Events")
+       print("4. Top N CO$_2$ Emitters")
+       print("5. Sort by Temperature Anomaly")
+       print("6. Sort by GDP")
+       print("7. Average Metrics")
+       print("0. Exit")
+       choice = input("Enter choice: ")
+
+       if choice=='0':
+           break
+       elif choice=='1':
+           c = input("Enter country: ")
+           search_by_country(c)
+       elif choice=='2':
+           y1 = int(input("Start Year: "))
+           y2 = int(input("End Year: "))
+           search_by_year_range(y1, y2)
+       elif choice=='3':
+           find_extreme_events()
+       elif choice=='4':
+           y = int(input("Year: "))
+           N = int(input("Top N countries: "))
+           top_CO$_2$_emitters(y, N)
+       elif choice=='5':
+           sort_by_temp()
+       elif choice=='6':
+           y = int(input("Year: "))
+           sort_by_gdp(y)
+       elif choice=='7':
+           c = input("Enter country: ")
+           average_metrics(c)
+       else:
+           print("Invalid choice. Try again.")
+
+if __name__ == '__main__':
+   main()
+\end{lstlisting}
+
+\clearpage
+
+\newpage
+
+\subsection{Implementation in Shellscript}
+Below is the Shell script we developed to analyze the climate dataset:
+
+\begin{lstlisting}[language=bash, caption={Climate Data Analysis Shell Script}]
+#!/bin/bash
+
+DATA_FILE="climate.csv"
+
+# ---------- Utility: Execution Time ----------
+measure_time() {
+   start=$(date +%s%N)
+   "$@"
+   end=$(date +%s%N)
+   elapsed=$(( (end - start) / 1000000 ))  # in ms
+   echo " Execution time: ${elapsed} ms"
+}
+
+# ---------- Load Dataset ----------
+loadDataset() {
+   echo " Loading dataset..."
+   if [ ! -f "$DATA_FILE" ]; then
+       echo " Error: Dataset file not found!"
+       exit 1
+   fi
+   ROWS=$(wc -l < "$DATA_FILE")
+   echo "✅ Dataset loaded with $((ROWS-1)) rows."
+}
+
+# ---------- Functions ----------
+searchByCountry() {
+   read -p "Enter country name: " country
+   echo " Records for $country"
+   awk -F, -v c="$country" 'NR==1 || $1==c' "$DATA_FILE"
+}
+
+searchByYearRange() {
+   read -p "Enter start year: " start
+   read -p "Enter end year: " end
+   echo " Records between $start and $end"
+   awk -F, -v s="$start" -v e="$end" 'NR==1 || ($2 >= s && $2 <= e)' "$DATA_FILE"
+}
+
+topExtremeWeather() {
+   echo " Top 5 Countries with Highest Extreme Weather"
+   awk -F, 'NR==1{next} {print $1, $14}' "$DATA_FILE" | sort -k2 -nr | head -5
+}
+
+lowestExtremeWeather() {
+   echo " 5 Countries with Lowest Extreme Weather"
+   awk -F, 'NR==1{next} {print $1, $14}' "$DATA_FILE" | sort -k2 -n | head -5
+}
+
+topCO$_2$Emitters() {
+   read -p "Enter year: " year
+   read -p "Enter number of countries to display: " N
+   echo " Top $N CO$_2$ Emitters in $year"
+   awk -F, -v y="$year" 'NR>1 && $2==y {print $1, $4}' "$DATA_FILE" | sort -k2 -nr | head -n "$N"
+}
+
+sortByTempAnomaly() {
+   read -p "Enter number of countries to display: " N
+   echo " Top $N Countries by Temperature Anomaly"
+   echo "Country Year Temp_Anomaly"
+   awk -F, 'NR>1 {print $1, $2, $3}' "$DATA_FILE" | sort -k3 -nr | head -"$N"
+}
+
+sortByGDP() {
+   read -p "Enter year: " year
+   read -p "Enter number of countries to display: " N
+   echo " Top $N Countries by GDP in $year"
+   echo "Country GDP"
+   awk -F, -v y="$year" 'NR>1 && $2==y {print $1, $7}' "$DATA_FILE" | sort -k2 -nr | head -"$N"
+}
+
+averageCO$_2$() {
+   read -p "Enter country: " country
+   echo " Average Metrics for $country"
+   awk -F, -v c="$country" 'BEGIN {CO$_2$=0; temp=0; count=0}
+       NR>1 && $1==c {CO$_2$+=$4; temp+=$3; count++}
+       END {if(count>0) print "Avg_CO$_2$:", CO$_2$/count, "Avg_Temp:", temp/count; else print "No data"}' "$DATA_FILE"
+}
+
+# ---------- Main Menu ----------
+loadDataset
+
+while true; do
+   echo ""
+   echo "=== Climate Data Analysis (Shell Script) ==="
+   echo "1) Search by Country"
+   echo "2) Search by Year Range"
+   echo "3) Find Extreme Events (max/min by country)"
+   echo "4) Top N CO$_2$ Emitters for a Year"
+   echo "5) Sort by Temperature Anomaly (asc/desc)"
+   echo "6) Sort by GDP for a Year (asc/desc)"
+   echo "7) Average Metrics for a Country"
+   echo "0) Exit"
+   echo -n "Choice: "
+   read choice
+
+   case $choice in
+       1) measure_time searchByCountry ;;
+       2) measure_time searchByYearRange ;;
+       3) measure_time topExtremeWeather
+          measure_time lowestExtremeWeather ;;
+       4) measure_time topCO$_2$Emitters ;;
+       5) measure_time sortByTempAnomaly ;;
+       6) measure_time sortByGDP ;;
+       7) measure_time averageCO$_2$ ;;
+       0) echo " Exiting..."; exit 0 ;;
+       *) echo " Invalid choice, try again!" ;;
+   esac
+done
+\end{lstlisting}
+
+
+
+\begin{comment}
+\subsection{Project Schedule}
+In this section, we present a detailed project schedule for our project, outlining the sequence of activities and their respective timelines. The primary purpose of the project schedule is to effectively plan, organize, and manage the various tasks. We are visualizing the project schedule using a Gantt Chart, a widely used tool in project management for depicting task timelines and dependencies. \parencite{k_k_gantt_2019}
+
+\begin{figure} [H]
+  \includegraphics[width=\linewidth]{img/ProjectSchedule.png}
+  \caption{Project Schedule}
+  \label{fig:your_label}  
+\end{figure}
+\end{comment}
+
+\newpage
+
+\clearpage
+
+\section{Sample Outputs}
+
+\subsection{1. C++}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{c++.png}
+    \caption{Sample Output of implementation of c++}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\subsection{2. python}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{python.png}
+    \caption{Sample Output of implementation of python}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\subsection{3. shellscript}
+\begin{table}[h!]
+    \centering
+    % Increase the width to 0.95\textwidth for larger image
+    \includegraphics[width=0.95\textwidth]{shellscript.png}
+    \caption{Sample Output of implementation of shellscript}
+    \label{tab:screenshot}
+\end{table}
+
+\clearpage
+
+\section{Performance Comparison}
+This section presents a comparative analysis of the implementations in C/C++, Python, and Shell Script for the eight core functions of our climate data analysis project. Performance is evaluated in terms of execution time, algorithmic complexity, and memory usage.
+
+\subsection{1. Data Loading \& Parsing}
+\begin{itemize}
+    \item \textbf{Time Complexity:} O(n)
+    \item \textbf{Space Complexity:} Shell: O(1), Python: O(n), C++: O(n)
+    \item \textbf{Observed Execution Times:} 
+    \begin{itemize}
+        \item Shell Script: $\sim$1.87 s
+        \item Python: $\sim$0.64 s
+        \item C++: $\sim$1.87 s
+    \end{itemize}
+    \item \textbf{Observation:} Python achieves faster in-memory parsing; Shell Script is slower due to streaming overhead.
+\end{itemize}
+
+\subsection{2. Search by Country}
+\begin{itemize}
+    \item \textbf{Time Complexity:} O(n)
+    \item \textbf{Space Complexity:} Shell: O(1), Python: O(n), C++: O(1)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$8.8 s, Python: $\sim$0.074 s, C++: $\sim$36 ms
+    \item \textbf{Observation:} C++ provides the fastest execution due to compiled efficiency; Python is much faster than Shell.
+\end{itemize}
+
+\subsection{3. Search by Year Range}
+\begin{itemize}
+    \item \textbf{Time Complexity:} O(n)
+    \item \textbf{Space Complexity:} Shell: O(1), Python: O(n), C++: O(1)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$1.75e12 ms (overhead/bug), Python: $\sim$0.03 s, C++: $\sim$18 ms
+    \item \textbf{Observation:} Python and C++ handle range searches efficiently; Shell struggles with large datasets.
+\end{itemize}
+
+\subsection{4. Find Extreme Events (Max/Min by Country)}
+\begin{itemize}
+    \item \textbf{Time Complexity:} Shell: O(n log n), Python: O(n), C++: O(n)
+    \item \textbf{Space Complexity:} Shell: O(n), Python: O(n), C++: O(u)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$1.08 s, Python: $\sim$0.03 s, C++: $\sim$38 ms
+    \item \textbf{Observation:} Shell sorting slows performance; Python and C++ efficiently aggregate data.
+\end{itemize}
+
+\clearpage
+
+\subsection{5. Top N CO$_2$ Emitters for a Year}
+\begin{itemize}
+    \item \textbf{Time Complexity:} Shell: O(n log n), Python: O(n log n), C++: O(m log m)
+    \item \textbf{Space Complexity:} Shell/Python: O(n), C++: O(m)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$9.45 s, Python: $\sim$0.03 s, C++: $\sim$1 ms
+    \item \textbf{Observation:} C++ fastest due to subset sorting; Shell is the slowest.
+\end{itemize}
+
+\subsection{6. Sort by Temperature Anomaly}
+\begin{itemize}
+    \item \textbf{Time Complexity:} O(n log n)
+    \item \textbf{Space Complexity:} O(n)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$10.7 s, Python: $\sim$0.047 s, C++: $\sim$41 ms
+    \item \textbf{Observation:} Sorting is significantly faster in C++ and Python.
+\end{itemize}
+
+\subsection{7. Sort by GDP for a Year}
+\begin{itemize}
+    \item \textbf{Time Complexity:} Shell/Python: O(n log n), C++: O(m log m)
+    \item \textbf{Space Complexity:} Shell/Python: O(n), C++: O(m)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$7.39 s, Python: $\sim$0.012 s, C++: $\sim$2 ms
+    \item \textbf{Observation:} Subset sorting in C++ provides huge speed advantages.
+\end{itemize}
+
+\subsection{8. Average Metrics for a Country}
+\begin{itemize}
+    \item \textbf{Time Complexity:} O(n)
+    \item \textbf{Space Complexity:} Shell: O(1), Python: O(n), C++: O(1)
+    \item \textbf{Observed Execution Times:} Shell: $\sim$8.5 s, Python: $\sim$0.062 s, C++: $\sim$31 ms
+    \item \textbf{Observation:} Aggregation operations are fastest in Python and C++.
+\end{itemize}
+
+\clearpage
+
+\subsection*{Summary Table}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\setlength{\tabcolsep}{25pt}
+\Large
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Function} & \textbf{Shell Script} & \textbf{Python} & \textbf{C++} \\
+\hline
+Load \& Parse & Medium & Fast & Medium \\
+\hline
+Search Country & Slow & Fast & Fastest \\
+\hline
+Year Range Search & Very Slow & Fast & Fastest \\
+\hline
+Extreme Events & Medium & Fast & Fast \\
+\hline
+Top N CO\textsubscript{2} & Slow & Fast & Fastest \\
+\hline
+Sort Temp Anomaly & Slow & Fast & Fast \\
+\hline
+Sort GDP & Slow & Fast & Fastest \\
+\hline
+Average Metrics & Slow & Fast & Fast \\
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
+
+\newpage
+
+\section{Limitations}
+
+\subsection{Search by Country}
+\begin{itemize}
+    \item \textbf{Shell Script:} Slower for large datasets; requires exact string match; limited error handling.
+    \item \textbf{Python:} Handles large datasets better, but memory usage can increase; missing or inconsistent country names may cause incorrect results.
+    \item \textbf{C++:} Fastest execution, but code complexity is higher; requires manual memory management for large datasets.
+\end{itemize}
+
+\subsection{Search by Year Range}
+\begin{itemize}
+    \item \textbf{Shell Script:} Linear search can be very slow; input validation is limited.
+    \item \textbf{Python:} Efficient with proper data structures, but invalid ranges may produce errors.
+    \item \textbf{C++:} Fast for large datasets; needs careful error handling and boundary checks.
+\end{itemize}
+
+\subsection{Find Extreme Events (Max/Min by Country)}
+\begin{itemize}
+    \item \textbf{Shell Script:} Cannot easily handle ties or multiple criteria; parsing numerical values may be error-prone.
+    \item \textbf{Python:} Accurate and flexible, but extreme outliers may skew results if not filtered.
+    \item \textbf{C++:} High performance; requires explicit handling for multiple maximums/minimums.
+\end{itemize}
+
+\subsection{Top N CO\textsubscript{2} Emitters for a Year}
+\begin{itemize}
+    \item \textbf{Shell Script:} Sorting is slow; missing year data leads to incomplete results.
+    \item \textbf{Python:} Fast and concise, but floating-point precision may affect close rankings.
+    \item \textbf{C++:} Very fast; manual implementation needed for sorting and ranking.
+\end{itemize}
+
+\subsection{Sort by Temperature Anomaly (Ascending/Descending)}
+\begin{itemize}
+    \item \textbf{Shell Script:} Slow for large datasets; cannot filter without preprocessing.
+    \item \textbf{Python:} Efficient sorting with built-in functions; identical values may not preserve original order.
+    \item \textbf{C++:} Fastest, but requires careful coding to handle ties and extreme values.
+\end{itemize}
+
+\subsection{Sort by GDP for a Year}
+\begin{itemize}
+    \item \textbf{Shell Script:} Limited handling of missing or large numeric values; slow sorting.
+    \item \textbf{Python:} Handles large datasets well; very large numbers may have precision issues.
+    \item \textbf{C++:} Extremely fast; needs explicit data validation for missing or extreme values.
+\end{itemize}
+
+\subsection{Average Metrics for a Country}
+\begin{itemize}
+    \item \textbf{Shell Script:} Slow for large datasets; only computes simple averages.
+    \item \textbf{Python:} Handles missing values gracefully with libraries; does not compute variance/median unless coded.
+    \item \textbf{C++:} Fast; manual handling needed for missing values and accurate floating-point computations.
+\end{itemize}
+
+\subsection{Exit / Terminate Program}
+\begin{itemize}
+    \item \textbf{Shell Script:} May leave temporary files; minimal error handling for abrupt termination.
+    \item \textbf{Python:} Graceful exit possible with try-finally; still requires cleanup for large data objects.
+    \item \textbf{C++:} Program exits quickly; explicit cleanup needed to avoid memory leaks or unsaved computations.
+\end{itemize}
+
+\clearpage
+
+\newpage
+
+\section{Conclusion}
+{\LARGE
+\setstretch{1.5} 
+In this project, climate data analysis was implemented using Shell Script, Python, and C++, each language presenting its own strengths and limitations. Shell Script, while slower for complex queries and large datasets, successfully executed all required functions, demonstrating a simple and accessible approach to basic data extraction and manipulation. Python offered an ideal balance between speed, flexibility, and ease of handling missing or inconsistent data, allowing efficient execution of searches, sorting, and average calculations across large datasets. C++ provided the fastest execution, particularly for computationally intensive tasks, but required a more complex code structure and careful memory management, making it less straightforward for quick development. Comparing the performance and limitations across the three languages, Python emerges as the most practical choice for climate data analysis, offering high processing speed, versatility, and robust handling of potential data issues, while Shell Script remains useful for educational purposes and quick prototyping, and C++ is best suited for tasks where execution speed is critical.
+}
+
+\clearpage
+
+\section{Acknowledgements}
+{\Large
+We would like to sincerely thank our faculty member, \textbf{Prof. Dr. Kamruddin Nur}, for giving us the chance to work on this project. His guidance was a great help in shaping our work. We also want to give special thanks to our project partners for their teamwork and dedication during the entire project. Together, we faced challenges, worked hard and used our combined skills to complete the project.
+
+\setstretch{1.5}
+
+\begin{center}
+\textbf{----- Thank you for reading -----}
+\end{center}
+
+}
+
+\newpage
+\printbibliography
+\end{document}
